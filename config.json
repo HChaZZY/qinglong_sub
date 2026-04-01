@@ -19,6 +19,34 @@
       "parser": "statuspage",
       "enabled": true,
       "extra": {}
+    },
+    {
+      "name": "Claude Status",
+      "url": "https://status.claude.com/history.rss",
+      "parser": "statuspage",
+      "enabled": true,
+      "extra": {}
+    },
+    {
+      "name": "Tavily Status",
+      "url": "https://status.tavily.com/feed.rss",
+      "parser": "incidentio",
+      "enabled": true,
+      "extra": {}
+    },
+    {
+      "name": "OpenAI Status",
+      "url": "https://status.openai.com/feed.rss",
+      "parser": "incidentio",
+      "enabled": true,
+      "extra": {}
+    }
+  ],
+  "dnd": [
+    {
+      "start": "23:00",
+      "end": "08:00",
+      "comment": "免打扰区间：此时段内跳过采集与推送，区间结束后首次运行将一次性推送所有积压消息"
     }
   ],
   "notifiers": [

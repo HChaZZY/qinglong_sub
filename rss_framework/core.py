@@ -1,5 +1,6 @@
 """核心调度引擎 - 协调解析器、通知器和状态存储"""
 
+import datetime
 import importlib
 import json
 import logging
@@ -160,9 +161,44 @@ class RSSManager:
         self._store.save()
         logger.info("已标记 %d 条为已推送", len(items))
 
+    def _in_dnd(self) -> bool:
+        """检查当前时间是否处于免打扰区间"""
+        dnd_list = self._config.get("dnd", [])
+        if not dnd_list:
+            return False
+        # 兼容单个对象或列表
+        if isinstance(dnd_list, dict):
+            dnd_list = [dnd_list]
+
+        now = datetime.datetime.now().time().replace(second=0, microsecond=0)
+        for dnd in dnd_list:
+            start_str = dnd.get("start", "")
+            end_str = dnd.get("end", "")
+            if not start_str or not end_str:
+                continue
+            try:
+                start = datetime.time.fromisoformat(start_str)
+                end = datetime.time.fromisoformat(end_str)
+            except ValueError:
+                logger.warning("免打扰时间格式错误（应为 HH:MM）: %s - %s", start_str, end_str)
+                continue
+            if start <= end:
+                # 同一天内区间，如 09:00-12:00
+                if start <= now <= end:
+                    return True
+            else:
+                # 跨午夜区间，如 23:00-08:00
+                if now >= start or now <= end:
+                    return True
+        return False
+
     def run(self) -> None:
         """完整执行一次：检查 → 推送 → 标记"""
         logger.info("===== RSS订阅检查开始 =====")
+        if self._in_dnd():
+            logger.info("当前处于免打扰区间，跳过本次采集与推送（积压消息待区间结束后统一推送）")
+            logger.info("===== RSS订阅检查完成 =====")
+            return
         new_items = self.check_updates()
         if new_items:
             self.push_notifications(new_items)
