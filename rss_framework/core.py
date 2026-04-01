@@ -170,15 +170,15 @@ class RSSManager:
         if isinstance(dnd_list, dict):
             dnd_list = [dnd_list]
 
-        now = datetime.datetime.now().time().replace(second=0, microsecond=0)
+        now = datetime.now().time().replace(second=0, microsecond=0)
         for dnd in dnd_list:
             start_str = dnd.get("start", "")
             end_str = dnd.get("end", "")
             if not start_str or not end_str:
                 continue
             try:
-                start = datetime.time.fromisoformat(start_str)
-                end = datetime.time.fromisoformat(end_str)
+                start = time.fromisoformat(start_str)
+                end = time.fromisoformat(end_str)
             except ValueError:
                 logger.warning("免打扰时间格式错误（应为 HH:MM）: %s - %s", start_str, end_str)
                 continue
