@@ -12,6 +12,13 @@
       "parser": "generic",
       "enabled": false,
       "extra": {}
+    },
+    {
+      "name": "DeepSeek Status",
+      "url": "https://status.deepseek.com/history.rss",
+      "parser": "statuspage",
+      "enabled": true,
+      "extra": {}
     }
   ],
   "notifiers": [
@@ -21,6 +28,12 @@
     },
     {
       "name": "qinglong",
+      "config": {
+        "title": "RSS订阅更新"
+      }
+    },
+    {
+      "name": "serverchan",
       "config": {
         "title": "RSS订阅更新"
       }
