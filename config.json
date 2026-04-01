@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "Hacker News",
+      "url": "https://hnrss.org/frontpage",
+      "parser": "generic",
+      "enabled": true
+    },
+    {
+      "name": "GitHub Trending",
+      "url": "https://rsshub.app/github/trending/daily/any",
+      "parser": "generic",
+      "enabled": false,
+      "extra": {}
+    }
+  ],
+  "notifiers": [
+    {
+      "name": "console",
+      "config": {}
+    },
+    {
+      "name": "qinglong",
+      "config": {
+        "title": "RSS订阅更新"
+      }
+    }
+  ]
+}
